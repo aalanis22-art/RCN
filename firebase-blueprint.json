@@ -1,0 +1,205 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile in the BarberAppoint application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "User's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "User's last name."
+        },
+        "phone": {
+          "type": "string",
+          "description": "User's phone number. Used for authentication."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's optional email address.",
+          "format": "email"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "admin"]
+        },
+        "address": {
+          "type": "string"
+        },
+        "dni": {
+          "type": "string"
+        },
+        "poblacion": {
+          "type": "string"
+        },
+        "provincia": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time the user was created."
+        },
+        "isBlocked": {
+          "type": "boolean",
+          "description": "Whether the user is blocked from booking appointments."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "lastName",
+        "phone",
+        "role",
+        "createdAt",
+        "isBlocked"
+      ]
+    },
+    "Appointment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Appointment",
+      "type": "object",
+      "description": "Represents a barber appointment booked by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Appointment entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile ID."
+        },
+        "customerName": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "time": {
+          "type": "string",
+          "format": "time"
+        },
+        "serviceType": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed", "cancelled", "failed", "waiting-list"]
+        },
+        "paymentMethod": {
+            "type": "string",
+            "description": "The payment method for a completed appointment.",
+            "enum": ["cash", "card"]
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "customerName",
+        "serviceType",
+        "status"
+      ]
+    },
+    "BusinessSettings": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BusinessSettings",
+      "type": "object",
+      "description": "Stores the business hours and special closures for the barber shop.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "default": "default"
+        },
+        "serviceDuration": {
+          "type": "number"
+        },
+        "days": {
+          "type": "object",
+          "properties": {
+            "sunday": { "$ref": "#/entities/DaySetting" },
+            "monday": { "$ref": "#/entities/DaySetting" },
+            "tuesday": { "$ref": "#/entities/DaySetting" },
+            "wednesday": { "$ref": "#/entities/DaySetting" },
+            "thursday": { "$ref": "#/entities/DaySetting" },
+            "friday": { "$ref": "#/entities/DaySetting" },
+            "saturday": { "$ref": "#/entities/DaySetting" }
+          }
+        },
+        "specialClosures": {
+          "type": "array",
+          "items": { "type": "string", "format": "date" }
+        }
+      },
+      "required": ["serviceDuration", "days", "specialClosures"]
+    },
+    "DaySetting": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "DaySetting",
+      "type": "object",
+      "properties": {
+        "isOpen": { "type": "boolean" },
+        "morning": { "$ref": "#/entities/ShiftSetting" },
+        "afternoon": { "$ref": "#/entities/ShiftSetting" }
+      },
+      "required": ["isOpen", "morning", "afternoon"]
+    },
+    "ShiftSetting": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ShiftSetting",
+      "type": "object",
+      "properties": {
+        "isOpen": { "type": "boolean" },
+        "start": { "type": "string", "format": "time" },
+        "end": { "type": "string", "format": "time" }
+      },
+      "required": ["isOpen", "start", "end"]
+    }
+  },
+  "auth": {
+    "providers": []
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/entities/UserProfile"
+          },
+          "description": "Stores user profile information. The user's role is stored within the document."
+        }
+      },
+      {
+        "path": "/appointments/{appointmentId}",
+        "definition": {
+          "entityName": "Appointment",
+          "schema": {
+            "$ref": "#/entities/Appointment"
+          },
+          "description": "Global collection of all appointments. Contains a 'userId' field to link to the user who booked it."
+        }
+      },
+      {
+        "path": "/settings/{settingsId}",
+        "definition": {
+          "entityName": "BusinessSettings",
+          "schema": {
+            "$ref": "#/entities/BusinessSettings"
+          },
+          "description": "Global business settings, like hours and holidays. It is a singleton collection with only one document, 'default'."
+        }
+      }
+    ],
+    "reasoning": "The data structure uses global collections for users, appointments, and settings to facilitate queries and simplify security rules. An 'appointments' root collection is more scalable than admin-level queries. Security rules will use the 'userId' field within each appointment document to enforce ownership and role-based access. Business settings are stored in a singleton document '/settings/default' for easy global access."
+  }
+}

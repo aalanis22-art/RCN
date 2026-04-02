@@ -1,0 +1,20 @@
+[
+  {
+    "id": "appt-1",
+    "userId": "customer-user-01",
+    "customerName": "Customer One",
+    "date": "2024-06-10",
+    "time": "10:00",
+    "serviceType": "Corte de pelo",
+    "status": "completed"
+  },
+  {
+    "id": "appt-2",
+    "userId": "customer-user-01",
+    "customerName": "Customer One",
+    "date": "2026-01-20",
+    "time": "11:00",
+    "serviceType": "Afeitado",
+    "status": "active"
+  }
+]

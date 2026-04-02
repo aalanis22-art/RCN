@@ -1,0 +1,26 @@
+[
+  {
+    "id": "admin-user-01",
+    "name": "Admin",
+    "lastName": "User",
+    "phone": "611077997",
+    "email": "admin@rcnbarbershop.com",
+    "role": "admin",
+    "dni": "12345678A",
+    "address": "C/ Principal 1, Oficina 1",
+    "poblacion": "Sevilla",
+    "provincia": "Sevilla"
+  },
+  {
+    "id": "customer-user-01",
+    "name": "Customer",
+    "lastName": "One",
+    "phone": "111111111",
+    "email": "customer1@example.com",
+    "role": "customer",
+    "address": "",
+    "dni": "",
+    "poblacion": "",
+    "provincia": ""
+  }
+]

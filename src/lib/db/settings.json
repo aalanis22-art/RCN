@@ -1,0 +1,41 @@
+{
+  "serviceDuration": 30,
+  "days": {
+    "sunday": {
+      "isOpen": false,
+      "morning": { "isOpen": true, "start": "09:00", "end": "13:00" },
+      "afternoon": { "isOpen": true, "start": "15:00", "end": "19:00" }
+    },
+    "monday": {
+      "isOpen": true,
+      "morning": { "isOpen": true, "start": "10:00", "end": "13:30" },
+      "afternoon": { "isOpen": true, "start": "16:30", "end": "20:00" }
+    },
+    "tuesday": {
+      "isOpen": true,
+      "morning": { "isOpen": true, "start": "10:00", "end": "13:30" },
+      "afternoon": { "isOpen": true, "start": "16:30", "end": "20:00" }
+    },
+    "wednesday": {
+      "isOpen": true,
+      "morning": { "isOpen": true, "start": "10:00", "end": "13:30" },
+      "afternoon": { "isOpen": true, "start": "16:30", "end": "20:00" }
+    },
+    "thursday": {
+      "isOpen": true,
+      "morning": { "isOpen": true, "start": "10:00", "end": "13:30" },
+      "afternoon": { "isOpen": true, "start": "16:30", "end": "20:00" }
+    },
+    "friday": {
+      "isOpen": true,
+      "morning": { "isOpen": true, "start": "10:00", "end": "13:30" },
+      "afternoon": { "isOpen": true, "start": "16:30", "end": "20:00" }
+    },
+    "saturday": {
+      "isOpen": true,
+      "morning": { "isOpen": true, "start": "10:00", "end": "14:00" },
+      "afternoon": { "isOpen": false, "start": "15:00", "end": "18:00" }
+    }
+  },
+  "specialClosures": ["2026-01-05","2026-01-06","2026-01-07","2026-01-08","2026-01-09","2026-01-10","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-17"]
+}

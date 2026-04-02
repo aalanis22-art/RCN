@@ -1,0 +1,10 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "Logo de RCN Barber Shop",
+      "imageUrl": "https://i.postimg.cc/FKqjVYyN/LOGO-RNC-cartel.png",
+      "imageHint": "RCN logo"
+    }
+  ]
+}

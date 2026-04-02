@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // These functions are no longer needed with open rules.
+    // function isSignedIn() {
+    //   return request.auth != null;
+    // }
+    //
+    // function isOwner(userId) {
+    //   return isSignedIn() && request.auth.uid == userId;
+    // }
+    //
+    // function isAdmin() {
+    //   return isSignedIn() && request.auth.token.admin == true;
+    // }
+
+    match /{document=**} {
+      // Allow all reads and writes to all documents.
+      // This is insecure for a production environment but necessary
+      // for the current local-only authentication model to work.
+      allow read, write: if true;
+    }
+  }
+}

@@ -1,11 +1,28 @@
-<div align="center">
+# Firebase Studio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+This is a NextJS starter in Firebase Studio.
 
-  <h1>Built with AI Studio</h2>
+To get started, take a look at src/app/page.tsx.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Setting Up an Admin User
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+To grant a user administrative privileges, you need to set a custom claim on their Firebase Authentication account.
 
-</div>
+1.  **Find the User's UID**: Go to the Firebase Console, select your project, go to the "Authentication" section, and find the UID for the user you want to make an admin.
+
+2.  **Install Dependencies**: Open your terminal in the project root and run:
+    ```bash
+    npm install firebase-admin
+    ```
+
+3.  **Set Up Authentication**: Make sure you are authenticated with Google Cloud. If you have `gcloud` installed, run:
+    ```bash
+    gcloud auth application-default login
+    ```
+
+4.  **Run the Script**: Execute the `set-admin-claim.js` script, replacing `'YOUR_ADMIN_UID_HERE'` with the actual UID from step 1:
+    ```bash
+    node set-admin-claim.js 'YOUR_ADMIN_UID_HERE'
+    ```
+
+After running the script, the user will have admin rights the next time they log in.
